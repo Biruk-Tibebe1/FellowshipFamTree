@@ -115,7 +115,7 @@ def get_role_display(role):
 def pretty_senior_name(name, role):
     """
     Pretties the senior's name by formatting it with the role display.
-    Example: "አባት ደብረ ተስፋይ" or "እናት አልሚ"
+    Example: "አባት Biruk" or "እናት Dibora"
     """
     role_display = get_role_display(role)
     return f"{role_display} {name}"
@@ -123,21 +123,21 @@ def pretty_senior_name(name, role):
 def validate_senior_name(name):
     name = name.strip()
     if not name:
-        return False, "ስም ባዶ መሆን ይችላልም። ትክክለኛ ስም ያስገቡ።"
+        return False, "ስም ባዶ ሊሆን አይችልም። ትክክለኛ ስም ያስገቡ።"
     if len(name) < 2 or len(name) > 50:
-        return False, f"ስም ርዝመት 2-50 ቁምፊዎች መሆን አለበት። አሁን {len(name)} ነው።"
+        return False, f"ስም ርዝመት 2-50 ፊደሎች መሆን አለበት። አሁን {len(name)} ነው።"
     if not re.match(r'^[a-zA-Z\u1200-\u137F\s]+$', name):
-        return False, "ስም ብቻ ፊደላት እና ቦታ መካከል ቦታዎች መያዝ ይችላል። ቁጥሮች"
+        return False, "ስም ፊደላት እና Space መካከል መያዝ ይችላል።"
     return True, ""
 
 def validate_child_name(name):
     name = name.strip()
     if not name:
-        return False, "ስም ባዶ መሆን ይችላልም። ትክክለኛ ስም ያስገቡ።"
+        return False, "ስም ባዶ ሊሆን አይችልም ትክክለኛ ስም ያስገቡ።"
     if len(name) < 2 or len(name) > 50:
-        return False, f"ስም ርዝመት 2-50 ቁምፊዎች መሆን አለበት። አሁን {len(name)} ነው።"
+        return False, f"ስም ርዝመት 2-50 ፊደሎች መሆን አለበት። አሁን {len(name)} ነው።"
     if not re.match(r'^[a-zA-Z\u1200-\u137F\s]+$', name):
-        return False, "ስም ብቻ ፊደላት እና ቦታ መካከል ቦታዎች መያዝ ይችላል። ቁጥሮች/የልዕለ ምልክቶች አያገለግሉም።"
+        return False, "ስም ፊደላት እና Space መካከል መያዝ ይችላል።"
     return True, ""
 
 def validate_phone(phone):
@@ -218,7 +218,7 @@ async def welcome_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         pretty_name = pretty_senior_name(name, role)
         await update.message.reply_text(
             f"እንደገና መገባት አመሰግናለሁ፣ {pretty_name}! ቀድሞ ብሎ እንደ የግዕዝ መመራመሪ ተመዝግቧልን።\n"
-            "ቤተሰብህን ለማየት /stats ተጠቀም ወይም ለመጨመር ልጆች /addchild ተጠቀም።"
+            "ቤተሰብህን ለማየት /stats ተጠቀሙ ወይም ተጨማሪ ልጆች ለመመዝገብ /addchild ተጠቀሙ።"
         )
         return
     
@@ -227,21 +227,21 @@ async def welcome_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     await update.message.reply_text(
         f"ሰላም, {user.first_name}! 👋\n\n"
         "ወደዚህ bot 🤖 እንኳን ደና መጣችሁ  እያልን ከዚህ በኋላ ያለውን ጥያቄ በጥንቃቄ እንዲሞሉ ስንል በትህትና  እንጠይቃለን \n"
-        "ይህ bot 2017 family  የያዝን ልጆች 2018 ላይ እንደሚመለሱ ጠይቀን እርግጠኛ የሆንባቸውን ልጆች ሙሉ ስም እና ስልክ ቁጥር እንድታስገቡ በጌታ ፍቅር እንጠይቃለን🙏\n\n"
+        "ይህ bot 2017 family  የያዝን ልጆች 2018 ላይ እንደሚመለሱ ጠይቀን እርግጠኛ የሆንባቸውን ልጆች ሙሉ ስም እና ስልክ ቁጥር ለመመዝገብ የተሰራ ሲሆን ቅደም ተከተሉን በስርዓቱ በመከተል እንዲመዘግቡ በጌታ ፍቅር እንጠይቃለን🙏\n\n"
         "ለመጀመር ከታች ያለውን ቁልፍ ይጫኑ።",
         reply_markup=reply_markup
     )
 
 async def begin_registration(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """Prompt for full name after clicking the registration button."""
-    await update.message.reply_text("ሙሉ ስምዎን ያስገቡ (ለምሳሌ: ደብረ ተስፋይ አለሙ)።")
+    await update.message.reply_text("ሙሉ ስምዎን ያስገቡ (ለምሳሌ: Biruk Solomon)።")
     return NAME
 
 async def register_name(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     name = update.message.text.strip()
     is_valid, err = validate_senior_name(name)
     if not is_valid:
-        await update.message.reply_text(err + "\n\nእባክዎ ደግሞ ሙሉ ስምዎን ይስጡ።")
+        await update.message.reply_text(err + "\n\nእባክዎ ደግሞ ሙሉ ስምዎን ያስገቡ።")
         return NAME
     
     context.user_data['name'] = name
@@ -253,7 +253,7 @@ async def register_name(update: Update, context: ContextTypes.DEFAULT_TYPE) -> i
     await update.message.reply_text(
         f"መልካም! በመቀጠል \n"
         "በዚህ አገልግሎት ላይ ሲያገለግሉ የነበሩበት?\n\n"
-        "በአባት ወይም በእናት?",
+        "በእናትነት ወይም በአባትነት?",
         reply_markup=reply_markup
     )
     return ROLE
@@ -279,7 +279,7 @@ async def num_children(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
         context.user_data['num_children'] = num
         if num == 0:
             await update.message.reply_text(
-                "አሁን ልጆች የሉም? ያ ጥሩ ነው—በኋላ /addchild ተጠቀም ለመዘመን! ለማረጋገጥ እንቀጥላለን።"
+                "አሁን ተመላሽ ልጆች የሎትም —በኋላ /addchild በመጠቀም መመዝገብ ይችላሉ"
             )
             await confirm(update, context)
             return CONFIRM
@@ -295,11 +295,11 @@ async def num_children(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
                 "አበበ መለሰ | 09 12 75 23 94 \n"
                 "ኤፍሬም ታፈሰ | 09 86 34 56 67 \n"
                 "በዚህ የአፃፃፍ ስልት እዲፅፉ ስንል እንጠይቃለን 🙏🏻😍።\n"
-                "(ማሳሰቢያ: ስሞችን ቁጥር ያለት ሳይሆኑ ያስገቡ—ቁጥር አታክሩ።)"
+                "(ማሳሰቢያ: ስሞች እና ስልኮች እንዳይምታቱ።)"
             )
             return BATCH_CHILDREN
     except ValueError:
-        await update.message.reply_text("እባክዎ  ቁጥር ብቻ ያስገቡ (0-9)።  እባክዎ ደግሞ ይሞክሩ!")
+        await update.message.reply_text("እባክዎ  ቁጥር ብቻ ያስገቡ (0-9)። ደግመው ይሞክሩ!")
         return NUM_CHILDREN
 
 async def parse_batch_children(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
@@ -333,7 +333,7 @@ async def parse_batch_children(update: Update, context: ContextTypes.DEFAULT_TYP
     
     if errors:
         logger.error(f"Validation errors for user {update.effective_user.id}: {errors}")
-        error_msg = "የሚከተሉ ስህተቶች ተገኝተዋል። እባክዎ ይጎብኙ፡\n" + "\n".join(errors) + "\n\nእንደገና ይሞክሩ።"
+        error_msg = "የሚከተሉ ስህተቶች ተገኝተዋል። ፡\n" + "\n".join(errors) + "\n\nእንደገና ይሞክሩ።"
         await update.message.reply_text(error_msg)
         return BATCH_CHILDREN
     
@@ -380,7 +380,7 @@ async def handle_confirm(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     await query.answer()
     
     if query.data == 'edit':
-        await query.edit_message_text("መመዝገቢያ ተሰርዟል። እንደገና ለሞከር /start ተጠቀም። አምላክ ይባርክ!")
+        await query.edit_message_text("መመዝገቢያ ተሰርዟል። እንደገና ለመሞከር /start ተጠቀሙ።")
         return ConversationHandler.END
     
     # Save to DB
@@ -438,10 +438,9 @@ async def handle_confirm(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     
     pretty_name = pretty_senior_name(name, role)
     await query.edit_message_text(
-        f"መመዝገቢያ ተጠናቅቋል! 🎉\n\n"
-        f"ወደ ቤተሰብ መገባት አመሰግናለሁ፣ {pretty_name}! {num_children} ልጅ (ልጆች) ተመደቡህ።\n"
-        "ፍትሕ መሪዎቻችን በቅርቡ በርባቶችን ይገምግማሉ እና ያረጋግጣሉ።\n\n"
-        "ቤተሰብህን በማንኛውም ጊዜ ለመፈተሽ /stats ተጠቀም። በረከት! 🙏"
+        f"ምዝገባ ተጠናቋል! 🎉\n\n"
+        f"ምዝገባው፣ {pretty_name}! {num_children} ልጅ (ልጆች)።\n"
+        "ቤተሰቦን በማንኛውም ግዜ ለማየት /stats ተጠቀሙ። 🙏"
     )
     return ConversationHandler.END
 
@@ -498,7 +497,7 @@ async def add_child(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     assigned_count = c.fetchone()[0]
     
     if current_count >= assigned_count:
-        await update.message.reply_text("የተመደቡት ልጆች ሁሉን ቀድሞ አከናውናሉ። ለዝማኔ መሪዎችን ያነጋግሩ!")
+        await update.message.reply_text("የተመደቡት ልጆች ሁሉን ቀድሞ አከናውናሉ። መሪዎችን ያነጋግሩ!")
         conn.close()
         return ConversationHandler.END
     
@@ -511,7 +510,7 @@ async def add_child(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
         "ስም | ስልክ\n"
         "ስም | ስልክ\n"
         "...\n\n"
-        "(ትክክለኛ ስሞች ይጠቀሙ—2-50 ፊደላት፣ ፊደላት እና ቦታዎች ብቻ። ስልክ አማራጭ ነው።)"
+        "(ትክክለኛ ስሞች ይጠቀሙ—2-50 ፊደላት፣ ፊደላት እና Space ብቻ።)"
     )
     context.user_data['adding_child'] = True
     context.user_data['senior_id'] = senior_id
@@ -551,7 +550,7 @@ async def handle_add_child_details(update: Update, context: ContextTypes.DEFAULT
     
     if errors:
         logger.error(f"Add child validation errors for user {update.effective_user.id}: {errors}")
-        error_msg = "የሚከተሉ ስህተቶች ተገኝተዋል። እባክዎ ይጎብኙ፡\n" + "\n".join(errors) + "\n\nእንደገና ይሞክሩ።"
+        error_msg = "የሚከተሉ ስህተቶች ተገኝተዋል።፡\n" + "\n".join(errors) + "\n\nእንደገና ይሞክሩ።"
         await update.message.reply_text(error_msg)
         return BATCH_CHILDREN
     
@@ -592,13 +591,13 @@ async def handle_add_child_details(update: Update, context: ContextTypes.DEFAULT
     context.user_data.clear()
     
     await update.message.reply_text(
-        f"{len(children_data)} ልጅ(ዎች) በተሳካ ሁኔታ ተጨመረዋል! ቤተሰብ የበለጠ ጠንካራ እየተገነባ ነው። 🌱\n"
-        "ዝማኔዎችን ለማየት /stats ይጠቀሙ።"
+        f"{len(children_data)} ልጅ(ዎች) በተሳካ ሁኔታ ተመዝግበዋለ! 🌱\n"
+        "ለውጦችን ለማየት /stats ይጠቀሙ።"
     )
     return ConversationHandler.END
 
 async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    await update.message.reply_text("መመዝገቢያ ተሰርዟል። እንደገና ለሞከር /start ተጠቀም። አምላክ ይባርክ!")
+    await update.message.reply_text("መመዝገቢያ ተሰርዟል። እንደገና ለሞከር /start ተጠቀም።")
     context.user_data.clear()
     return ConversationHandler.END
 
